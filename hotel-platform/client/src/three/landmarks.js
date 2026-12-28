@@ -215,7 +215,7 @@ function hotelModel(g) {
   const name = new THREE.CanvasTexture(c); name.colorSpace = THREE.SRGBColorSpace;
   const board = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .24), new THREE.MeshBasicMaterial({ map: name, toneMapped: false })); board.position.set(0, .96, .73); h.add(board);
   [-1.2, 1.2].forEach((x) => { cyl(h, .1, .08, .16, tile, x, .14, .72, 8); add(h, new THREE.SphereGeometry(.17, 10, 8), '#4f7d45', x, .42, .72); });
-  h.position.set(4.65, 0, 2.7); h.rotation.y = -.3; g.add(h);
+  h.position.set(4.7, 0, 1.9); h.rotation.y = -.3; g.add(h);
 }
 
 // Sky colours chosen to suit each place.
