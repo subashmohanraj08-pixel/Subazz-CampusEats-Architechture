@@ -29,7 +29,7 @@ export default function Hotel() {
         <div>
           <p>{hotel.description}</p>
           <h2>Rooms</h2>
-          {hotel.rooms.map((r) => <div className="row" key={r.id}><b>{r.name}</b><span>Up to {r.capacity} guests</span><span>{inr(r.price_inr)} / night</span></div>)}
+          {hotel.rooms.map((r) => <div className="row" key={r.id}><img className="thumb" src={r.name.includes('Premium') ? '/room-gold.jpg' : '/room-wood.jpg'} alt={`${r.name} (sample photo)`} loading="lazy" /><b>{r.name}</b><span>Up to {r.capacity} guests</span><span>{inr(r.price_inr)} / night</span></div>)}
           <h2>Guest reviews</h2>
           {hotel.reviews.map((r) => <div className="row" key={r.id}><span>{'★'.repeat(r.rating)}</span><span>{r.comment}</span><small>{r.guest_name}</small></div>)}
           {user && <form className="inline" onSubmit={submit(reviewSchema, `/hotels/${id}/reviews`, reload)}>

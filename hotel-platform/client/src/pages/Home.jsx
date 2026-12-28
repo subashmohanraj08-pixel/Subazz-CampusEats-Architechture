@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Scene from '../components/Scene.jsx';
 import IndiaMap from '../components/IndiaMap.jsx';
 import HotelCard from '../components/HotelCard.jsx';
 import useData from '../useData.js';
@@ -21,7 +20,7 @@ function Contact({ hotels }) {
   };
   return (
     <section id="contact" className="forest">
-      <Scene terrain="hills" />
+      <img className="forest-photo" src="/stay-kerala.jpg" alt="" loading="lazy" />
       <div className="forest-body">
         <div>
           <h2>Stay a little <em>longer</em></h2>

@@ -1,5 +1,4 @@
 import { useSearchParams } from 'react-router-dom';
-import Scene from '../components/Scene.jsx';
 import HotelCard from '../components/HotelCard.jsx';
 import useData from '../useData.js';
 
@@ -15,7 +14,7 @@ export default function Destinations() {
   const field = (name, label, type = 'text') => <label>{label}<input name={name} type={type} defaultValue={params.get(name) || ''} /></label>;
   return (
     <main>
-      <section className="banner"><Scene terrain="backwater" />
+      <section className="banner arch"><img className="banner-bg" src="/explore.jpg" alt="" /><img className="banner-arch" src="/explore.jpg" alt="Jaipur palace seen through a carved arch" />
         <div><h1>Explore <em>India</em></h1><p>Backwaters · Beaches · Hills · Palaces · Snow</p></div></section>
       <section className="page">
         <form className="filters glass" onSubmit={apply} key={params.toString()}>

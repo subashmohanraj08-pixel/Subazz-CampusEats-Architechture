@@ -4,6 +4,7 @@ Full-stack hotel booking and enquiry website for a **fictional** Mumbai boutique
 
 ## Features
 - Sign-up and login with JWT access tokens and rotating refresh tokens; user and admin roles
+- Intro slideshow, 3D landmark viewer (three.js), stylised India map
 - Search with filters, booking with overbooking protection, enquiries, reviews
 - Admin: CRUD for hotels, rooms and bookings, photo upload, occupancy, ADR and RevPAR
 - Validation shared by client and server, consistent error shape, JSON logs
@@ -45,4 +46,4 @@ Metrics: occupancy = sold room nights ÷ available room nights; ADR = room reven
 [API](docs/API.md) · [Architecture and scaling](docs/ARCHITECTURE.md) · [Presentation](docs/The-Great-Indian-Hotel.pptx)
 
 ## Limits
-No online payment. Home page photos are adapted from a reference image supplied by the author (replace if usage rights are unclear); other artwork is original vector illustration. The map is a stylised view, not a political map.
+No online payment. The intro, home, login, hotel and room photos are sample images adapted from references supplied by the author (mostly from Pinterest); usage rights are not confirmed, so replace them with licensed photos before real use. The 3D models are simple hand-built shapes. The map is a stylised view, not a political map.
