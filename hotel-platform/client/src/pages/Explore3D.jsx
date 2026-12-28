@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import useData from '../useData.js';
 import { LANDMARKS, DELHI, mount } from '../three/landmarks.js';
 
+const PHOTOS = { Mumbai: 'slide-mumbai', Agra: 'slide-taj', Manali: 'slide-manali', Alleppey: 'slide-kerala', 'India Gate': 'slide-indiagate', 'Lotus Temple': 'lotus' };
+
 export default function Explore3D() {
   const { data, error } = useData('/hotels');
   const [pick, setPick] = useState('Agra');
@@ -23,6 +25,7 @@ export default function Explore3D() {
       <div className="chips"><small>Delhi (no hotel there yet):</small>{DELHI.map(chip)}</div>
       <div className="stage" ref={box}>{failed && <p>3D needs WebGL, which this browser has turned off.</p>}</div>
       <div className="caption"><h2>{LANDMARKS[pick][0]}</h2>
+        {PHOTOS[pick] && <img className="sight" src={`/${PHOTOS[pick]}.jpg`} alt={LANDMARKS[pick][0]} loading="lazy" />}
         {hotel ? <><p>Next to {hotel.name}</p><Link className="btn rose" to={`/hotels/${hotel.id}`}>View rooms →</Link></> : <p>A sight worth the trip to Delhi.</p>}</div>
     </main>
   );

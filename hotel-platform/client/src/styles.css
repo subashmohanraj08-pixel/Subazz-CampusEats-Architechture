@@ -106,3 +106,4 @@ body{padding-bottom:70px}.page,main.page,.map-section{padding-left:16px;padding-
 @media(max-width:850px){.side{left:50%;right:auto}.intro-boxes{left:0;right:0;gap:4px}.intro-boxes a{padding:12px 8px;min-height:120px;font-size:.75rem}.dots{bottom:140px}.arrow{top:auto;bottom:150px}
 .hero-text h1{font-size:2.1rem}.three{padding:190px 12px 40px}.login{padding-top:180px;background-position:30% top}}
 @media(max-width:850px){.pill a{padding:7px 12px;font-size:.82rem}}
+.sight{display:block;width:min(100%,520px);aspect-ratio:3/2;object-fit:cover;object-position:center 75%;border-radius:20px;margin:12px auto}
