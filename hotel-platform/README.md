@@ -45,4 +45,4 @@ Metrics: occupancy = sold room nights ÷ available room nights; ADR = room reven
 [API](docs/API.md) · [Architecture and scaling](docs/ARCHITECTURE.md) · [Presentation](docs/The-Great-Indian-Hotel.pptx)
 
 ## Limits
-No online payment. Artwork is original vector illustration. The map is a stylised view, not a political map.
+No online payment. Home page photos are adapted from a reference image supplied by the author (replace if usage rights are unclear); other artwork is original vector illustration. The map is a stylised view, not a political map.
