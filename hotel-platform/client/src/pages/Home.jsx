@@ -1,0 +1,86 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Scene from '../components/Scene.jsx';
+import HeroScene from '../components/HeroScene.jsx';
+import IndiaMap from '../components/IndiaMap.jsx';
+import HotelCard from '../components/HotelCard.jsx';
+import useData from '../useData.js';
+import { api, check } from '../api.js';
+import { enquirySchema } from '../../../shared/schemas.js';
+
+function Contact({ hotels }) {
+  const [msg, setMsg] = useState('');
+  const send = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+    if (!values.hotelId) delete values.hotelId;
+    try {
+      await api('/enquiries', { method: 'POST', body: check(enquirySchema, values) });
+      form.reset(); setMsg('Thank you! Our front desk will write back.');
+    } catch (err) { setMsg(err.message); }
+  };
+  return (
+    <section id="contact" className="forest">
+      <Scene terrain="hills" />
+      <div className="forest-body">
+        <div>
+          <h2>Stay a little <em>longer</em></h2>
+          <p>Fourteen boutique stays, one warm Indian welcome.</p>
+          <p>📍 Head office: Fort, Mumbai 400001<br />✉️ hello@greatindianhotel.example<br />📞 +91 22 0000 0000</p>
+          <p className="fine">A fictional hotel group built as a student project. Booking data is synthetic.</p>
+        </div>
+        <form className="glass" onSubmit={send}>
+          <h3>Send an enquiry</h3>
+          <input name="name" placeholder="Your name" aria-label="Your name" required />
+          <input name="email" type="email" placeholder="Email" aria-label="Email" required />
+          <input name="phone" placeholder="Phone (optional)" aria-label="Phone" />
+          <select name="hotelId" aria-label="Hotel"><option value="">Any hotel</option>{hotels.map((h) => <option key={h.id} value={h.id}>{h.city}</option>)}</select>
+          <textarea name="message" rows="3" placeholder="How can we help?" aria-label="Message" required />
+          <button className="btn rose">Send →</button>
+          <p role="status">{msg}</p>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const { data, error } = useData('/hotels');
+  const go = useNavigate();
+  const hotels = data ?? [];
+  const search = (e) => {
+    e.preventDefault();
+    const q = new URLSearchParams([...new FormData(e.currentTarget)].filter(([, v]) => v));
+    go(`/destinations?${q}`);
+  };
+  return (
+    <main>
+      <section className="hero">
+        <HeroScene />
+        <div className="hero-text">
+          <h1>A warmer <br />side <em>of India</em></h1>
+          <p>Boutique stays where travellers love to explore.</p>
+          <Link className="btn rose" to="/destinations">View stays →</Link>
+        </div>
+        <div className="hero-bar">
+          <Link to="/destinations?terrain=sea" className="feature glass"><Scene terrain="sea" /><span><b>Tide Rooms</b>Goa and Mumbai</span></Link>
+          <form className="search glass" onSubmit={search}>
+            <label>Check in<input type="date" name="checkIn" /></label>
+            <label>Check out<input type="date" name="checkOut" /></label>
+            <label>Guests<select name="guests">{[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}</select></label>
+            <button className="btn">Search →</button>
+          </form>
+          <Link to="/destinations?terrain=backwater" className="feature glass"><Scene terrain="backwater" /><span><b>Backwater Stay</b>Alleppey, Kerala</span></Link>
+        </div>
+      </section>
+      <section className="page">
+        <h2>Loved by <em>explorers</em></h2>
+        {error && <p className="error">{error}</p>}
+        <div className="grid">{hotels.filter((h) => ['Goa', 'Alleppey', 'Jaipur', 'Manali'].includes(h.city)).map((h) => <HotelCard key={h.id} hotel={h} />)}</div>
+      </section>
+      <Contact hotels={hotels} />
+      {hotels.length > 0 && <section className="map-section"><h2>Find us on the <em>map</em></h2><IndiaMap hotels={hotels} /></section>}
+    </main>
+  );
+}
