@@ -1,5 +1,7 @@
 # The Great Indian Hotel
 
+**Live:** https://the-great-indian-hotel.vercel.app (API: `/api/hotels`, docs: [docs/API.md](docs/API.md))
+
 Full-stack hotel booking and enquiry website for a **fictional** Mumbai boutique hotel group with 14 properties. Student internship project.
 
 ## Features
