@@ -19,7 +19,6 @@ const Destinations = lazy(() => import('./pages/Destinations.jsx'));
 const Hotel = lazy(() => import('./pages/Hotel.jsx'));
 const Login = lazy(() => import('./pages/Login.jsx'));
 const Bookings = lazy(() => import('./pages/Bookings.jsx'));
-const Explore3D = lazy(() => import('./pages/Explore3D.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 
 function Layout() {
@@ -39,7 +38,7 @@ function Layout() {
           <span>The Great <em>Indian</em> Hotel</span>
         </Link>
         <nav className="pill" aria-label="Main">
-          <NavLink to="/home">Home</NavLink><NavLink to="/destinations">Destinations</NavLink><NavLink to="/explore-3d">3D</NavLink>
+          <NavLink to="/home">Home</NavLink><NavLink to="/destinations">Destinations</NavLink>
           <Link to="/home#map">Map</Link><Link to="/home#contact">Contact</Link>
           {user && <NavLink to="/bookings">My trips</NavLink>}
         </nav>
@@ -55,7 +54,6 @@ function Layout() {
         <Routes>
           <Route path="/" element={<Intro />} />
           <Route path="/home" element={<Home />} />
-          <Route path="/explore-3d" element={<Explore3D />} />
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/hotels/:id" element={<Hotel />} />
           <Route path="/login" element={<Login />} />

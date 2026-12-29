@@ -8,7 +8,7 @@ const SLIDES = [
   ['slide-manali', 'Manali', 'Temples, prayer flags and Himalayan peaks'],
   ['slide-kerala', 'Kerala', 'Slow evenings under the coconut palms']
 ];
-const BOXES = [['Tours', 'Spin the famous sights near our stays in 3D.', '/explore-3d'], ['Hotels', '14 boutique stays where travellers love to go.', '/destinations'], ['Dining', 'Waterfront tables and local flavours.', '/destinations?terrain=sea']];
+const BOXES = [['Tours', 'Famous sights near our stays.', '/home#map'], ['Hotels', '14 boutique stays where travellers love to go.', '/destinations'], ['Dining', 'Waterfront tables and local flavours.', '/destinations?terrain=sea']];
 
 export default function Intro() {
   const [i, setI] = useState(0);

@@ -94,16 +94,11 @@ body{padding-bottom:70px}.page,main.page,.map-section{padding-left:16px;padding-
 .banner-arch{position:absolute;height:100%;left:50%;transform:translateX(-50%);max-width:100%;object-fit:cover}.banner.arch div{margin:0;text-align:center}
 .thumb{width:110px;height:76px;object-fit:cover;border-radius:12px}
 .forest-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* 3D */
-.three{min-height:100vh;background:#070a1c;color:#fff;padding:110px 90px 40px;text-align:center}.three h1{margin:0;font-size:3.4rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0}.chips button{background:#141a3a;color:#fff;border:1px solid #2f8cff66;border-radius:30px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}.chips button.on{background:linear-gradient(90deg,var(--rose),var(--blue));border-color:transparent}
-.stage{height:62vh;min-height:380px;border-radius:24px;overflow:hidden;border:1px solid #2f8cff55;touch-action:none;margin-top:14px}.stage canvas{display:block}
 /* login */
 .login{display:flex;justify-content:center;align-items:flex-end;background:#05070f url(/login.jpg) center top/cover;padding:110px 16px 24px}
 .login .dark{position:relative;display:grid;gap:10px;text-align:center;width:min(100%,400px);padding:22px 26px;border-radius:24px;background:#080b16ee;color:#fff;border:1px solid #ffffff22;box-shadow:0 20px 60px #000a}
 .login .dark input{background:#141a2e;color:#fff;border-color:#ffffff26;color-scheme:dark}.login .dark h1{font-size:2.2rem;margin:0}.login .dark .error{color:#ff8fbc}.login .dark p{min-height:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:850px){.side{left:50%;right:auto}.intro-boxes{left:0;right:0;gap:4px}.intro-boxes a{padding:12px 8px;min-height:120px;font-size:.75rem}.dots{bottom:140px}.arrow{top:auto;bottom:150px}
-.hero-text h1{font-size:2.1rem}.three{padding:190px 12px 40px}.login{padding-top:180px;background-position:30% top}}
+.hero-text h1{font-size:2.1rem}.login{padding-top:180px;background-position:30% top}}
 @media(max-width:850px){.pill a{padding:7px 12px;font-size:.82rem}}
-.sight{display:block;width:min(100%,520px);aspect-ratio:3/2;object-fit:cover;object-position:center 75%;border-radius:20px;margin:12px auto}

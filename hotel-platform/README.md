@@ -4,7 +4,7 @@ Full-stack hotel booking and enquiry website for a **fictional** Mumbai boutique
 
 ## Features
 - Sign-up and login with JWT access tokens and rotating refresh tokens; user and admin roles
-- Intro slideshow, 3D landmark viewer (three.js), stylised India map
+- Intro slideshow, stylised India map
 - Search with filters, booking with overbooking protection, enquiries, reviews
 - Admin: CRUD for hotels, rooms and bookings, photo upload, occupancy, ADR and RevPAR
 - Validation shared by client and server, consistent error shape, JSON logs
